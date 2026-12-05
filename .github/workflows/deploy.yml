@@ -1,0 +1,31 @@
+name: Deploy Bot
+
+on: [push]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Bot
+      env:
+        API_ID: ${{ secrets.API_ID }}
+        API_HASH: ${{ secrets.API_HASH }}
+        BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        SESSION_STRING: ${{ secrets.SESSION_STRING }}
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        ADMIN_ID: ${{ secrets.ADMIN_ID }}
+        LOG_CHANNEL_ID: ${{ secrets.LOG_CHANNEL_ID }}
+      run: python bot.py
