@@ -132,7 +132,7 @@ async def list_sources_handler(event):
         return
 
     lines = [f"• **{title}** (`{cid}`)" for cid, title in sources]
-    buttons = [[Button.inline(f"=f"del_{cid}".encode())] for cid, title in sources]
+    buttons = [[Button.inline(f"❌ {title}", data=f"del_{cid}".encode())] for cid, title in sources]
     buttons.append([Button.inline(f"Layout: {mode.upper()} (Tap to Toggle)", data=b"toggle_view")])
 
     await event.respond(
