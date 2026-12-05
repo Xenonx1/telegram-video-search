@@ -11,7 +11,7 @@ from telethon.tl.types import (
 )
 
 API_ID = int(os.environ["API_ID"])
-API_HASH = os.environ["API_HASH"])
+API_HASH = os.environ["API_HASH"]
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 SESSION_STRING = os.environ["SESSION_STRING"]
 DATABASE_URL = os.environ["DATABASE_URL"]
