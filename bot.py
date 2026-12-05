@@ -132,7 +132,7 @@ async def list_sources_handler(event):
         return
 
     lines = [f"• **{title}** (`{cid}`)" for cid, title in sources]
-    buttons = [[Button.inline(f"❌ {title}", data=f"del_{cid}".encode())] for cid, title in sources]
+    buttons = [[Button.inline(f"=f"del_{cid}".encode())] for cid, title in sources]
     buttons.append([Button.inline(f"Layout: {mode.upper()} (Tap to Toggle)", data=b"toggle_view")])
 
     await event.respond(
@@ -140,8 +140,11 @@ async def list_sources_handler(event):
         buttons=buttons
     )
 
-@bot_client.on(events.CallbackQuery(from_users=ADMIN_ID))
+@bot_client.on(events.CallbackQuery)
 async def callback_handler(event):
+    if event.sender_id != ADMIN_ID:
+        return
+
     data = event.data.decode("utf-8")
     if data == "toggle_view":
         current = await get_view_mode(event.sender_id)
